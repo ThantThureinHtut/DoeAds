@@ -5,11 +5,11 @@ matches bundled network rules before downloading blocked resources. Doe Ads uses
 
 ## Install or update
 
-### Download DoeAds 1.0.0
+### Download DoeAds 1.0.1
 
-[![Download for Chromium](https://img.shields.io/badge/Download-Chromium-1A73E8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/ThantThureinHtut/DoeAds/releases/download/v1.0.0/doeads-v1.0.0-chromium.zip)
-[![Download for Firefox](https://img.shields.io/badge/Download-Firefox-B94700?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://github.com/ThantThureinHtut/DoeAds/releases/download/v1.0.0/doeads-v1.0.0-firefox.zip)
-[![Download for Safari](https://img.shields.io/badge/Download-Safari-0067A3?style=for-the-badge&logo=safari&logoColor=white)](https://github.com/ThantThureinHtut/DoeAds/releases/download/v1.0.0/doeads-v1.0.0-safari.zip)
+[![Download for Chromium](https://img.shields.io/badge/Download-Chromium-1A73E8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/ThantThureinHtut/DoeAds/releases/download/v1.0.1/doeads-v1.0.1-chromium.zip)
+[![Download for Firefox](https://img.shields.io/badge/Download-Firefox-B94700?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://github.com/ThantThureinHtut/DoeAds/releases/download/v1.0.1/doeads-v1.0.1-firefox.zip)
+[![Download for Safari](https://img.shields.io/badge/Download-Safari-0067A3?style=for-the-badge&logo=safari&logoColor=white)](https://github.com/ThantThureinHtut/DoeAds/releases/download/v1.0.1/doeads-v1.0.1-safari.zip)
 
 [Browse all versions and release notes](https://github.com/ThantThureinHtut/DoeAds/releases)
 
@@ -51,6 +51,7 @@ xcrun safari-web-extension-packager --app-name "Doe Ads" --bundle-identifier com
   sign-in flows.
 - **Pause on all sites** controls the entire extension. **Settings** controls individual filters
   and manages paused sites.
+- In **Settings → Appearance**, choose **Light**, **Dark**, or **System** for both the popup and settings.
 
 ## Coverage
 

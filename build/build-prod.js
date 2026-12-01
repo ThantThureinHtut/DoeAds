@@ -94,7 +94,12 @@ function build(platform) {
     write(entry, result.outputFiles[0].text);
   }
 
-  for (const css of ['src/popup/popup.css', 'src/options/options.css', 'src/content-scripts/cosmetic-filter.css']) {
+  for (const css of [
+    'src/common/theme.css',
+    'src/popup/popup.css',
+    'src/options/options.css',
+    'src/content-scripts/cosmetic-filter.css',
+  ]) {
     write(css, esbuild.transformSync(read(css), { loader: 'css', minify: true }).code);
   }
   for (const html of ['src/popup/popup.html', 'src/options/options.html']) write(html, read(html));

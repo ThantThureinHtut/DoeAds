@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --background: #fff;
+  --surface: #f6f6f7;
+  --hover: #ededf0;
+  --text: #1c1c20;
+  --muted: #5e5e67;
+  --line: #e3e3e7;
+  --control-border: #aaaab3;
+  --control-off: #777780;
+  --accent: #ba2026;
+  --accent-fill: #cc252a;
+  --accent-hover: #ae1d23;
+  --accent-soft: #fff0f0;
+  --accent-border: #edc5c7;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #171719;
+  --surface: #222225;
+  --hover: #2c2c31;
+  --text: #f5f5f6;
+  --muted: #b2b2bb;
+  --line: #38383f;
+  --control-border: #71717b;
+  --control-off: #6f6f79;
+  --accent: #ff9699;
+  --accent-fill: #cc252a;
+  --accent-hover: #ae1d23;
+  --accent-soft: #391f23;
+  --accent-border: #694045;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+}
+
+h1, h2, h3, p { margin: 0; }
+button, input { color: inherit; font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .64; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 720;
+  letter-spacing: -.025em;
+}
+
+.brand img { flex: none; display: block; }
+
+.switch, .toggle-track {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 24px;
+  flex: none;
+  border: 0;
+  border-radius: 18px;
+  background: var(--control-off);
+  transition: background-color .15s ease;
+}
+
+.switch::before, .toggle-track::before {
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+  transition: transform .15s ease;
+}
+
+.switch[aria-checked="true"], .toggle-input:checked + .toggle-track { background: var(--accent-fill); }
+.switch[aria-checked="true"]::before, .toggle-input:checked + .toggle-track::before { transform: translateX(18px); }
+.toggle-input:focus-visible + .toggle-track, .theme-input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch, .switch::before, .toggle-track, .toggle-track::before { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .switch, .toggle-track { border: 1px solid ButtonText; }
+  .switch::before, .toggle-track::before { background: ButtonText; }
+}

@@ -1,5 +1,6 @@
 import { CATEGORY_IDS, QUERY_CLEANING_RULE_ID, RULESET_IDS } from '../common/constants.js';
 import { getSettings, onSettingsChanged } from '../common/storage.js';
+import { initTheme } from '../common/theme.js';
 import { hostnameFromUrl, isPlausibleHostname, isSameOrSubdomain, popupModeForHost } from '../common/net-utils.js';
 
 const api = globalThis.browser || globalThis.chrome;
@@ -118,6 +119,7 @@ async function init() {
   void showCount();
 }
 
+void initTheme();
 init().catch(() => {
   $('status').textContent = 'Could not load protection status';
 });

@@ -4,108 +4,119 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Doe Ads Settings</title>
+    <link rel="stylesheet" href="../common/theme.css" />
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
-    <div class="page">
-      <header class="page-header">
-        <img src="../icons/icon48.png" alt="" width="32" height="32" />
-        <h1>Doe Ads Settings</h1>
-      </header>
+    <header class="page-header">
+      <div class="page-width">
+        <p class="brand"><img src="../icons/icon48.png" alt="" width="28" height="28" />Doe Ads</p>
+      </div>
+    </header>
 
-      <p id="actionError" class="action-error" role="alert" hidden></p>
+    <div class="page-width page-layout">
+      <nav class="section-nav" aria-label="Settings sections">
+        <a href="#protection">Protection</a>
+        <a href="#appearance">Appearance</a>
+        <a href="#paused-sites">Paused sites</a>
+        <a href="#about">About</a>
+      </nav>
 
-      <section class="card">
-        <h2>Protection on all sites</h2>
-        <div class="row">
-          <button id="powerBtn" class="power-btn" type="button">
-            <span id="powerBtnText">Blocking Ads</span>
-          </button>
-        </div>
-      </section>
+      <main>
+        <h1>Settings</h1>
+        <p id="actionError" class="action-error" role="alert" hidden></p>
 
-      <section class="card">
-        <h2>What to block</h2>
-        <div class="category-row">
-          <label class="toggle">
-            <input type="checkbox" id="cat-ads" aria-labelledby="title-ads" />
-            <span class="toggle-track"><span class="toggle-thumb"></span></span>
-          </label>
-          <div class="category-text">
-            <span class="category-title" id="title-ads">Block ads</span>
-            <span class="category-desc">Ad networks, ad exchanges, and ad iframes</span>
+        <section id="protection" class="section" aria-labelledby="protectionTitle">
+          <h2 id="protectionTitle">Protection</h2>
+          <div class="protection-summary">
+            <div>
+              <h3>Protection on all sites</h3>
+              <p id="protectionStatus" class="hint" role="status">Checking protection…</p>
+            </div>
+            <button id="powerBtn" class="btn" type="button" disabled>
+              <span id="powerBtnText">Pause on all sites</span>
+            </button>
           </div>
-        </div>
-        <div class="category-row">
-          <label class="toggle">
-            <input type="checkbox" id="cat-trackers" aria-labelledby="title-trackers" />
-            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+
+          <h3 class="filter-heading">What to block</h3>
+          <label class="category-row">
+            <span><strong>Block ads</strong><small id="desc-ads">Ad networks, ad exchanges, and ad iframes.</small></span>
+            <input class="toggle-input visually-hidden" type="checkbox" role="switch" id="cat-ads" aria-label="Block ads" aria-describedby="desc-ads" />
+            <span class="toggle-track" aria-hidden="true"></span>
           </label>
-          <div class="category-text">
-            <span class="category-title" id="title-trackers">Block trackers</span>
-            <span class="category-desc">Analytics/tracking scripts and tracking URL parameters</span>
-          </div>
-        </div>
-        <div class="category-row">
-          <label class="toggle">
-            <input type="checkbox" id="cat-popups" aria-labelledby="title-popups" />
-            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <label class="category-row">
+            <span><strong>Block trackers</strong><small id="desc-trackers">Tracking scripts and tracking URL parameters.</small></span>
+            <input class="toggle-input visually-hidden" type="checkbox" role="switch" id="cat-trackers" aria-label="Block trackers" aria-describedby="desc-trackers" />
+            <span class="toggle-track" aria-hidden="true"></span>
           </label>
-          <div class="category-text">
-            <span class="category-title" id="title-popups">Block popups &amp; redirects</span>
-            <span class="category-desc">Stops unwanted new tabs and known ad redirects. For repeat popups, turn on Strict popup blocking in the toolbar.</span>
-          </div>
-        </div>
-        <div class="category-row">
-          <label class="toggle">
-            <input type="checkbox" id="cat-cosmetic" aria-labelledby="title-cosmetic" />
-            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <label class="category-row">
+            <span><strong>Block popups and redirects</strong><small id="desc-popups">Stops unwanted tabs and known ad redirects. For repeat popups, use Strict popup blocking in the toolbar.</small></span>
+            <input class="toggle-input visually-hidden" type="checkbox" role="switch" id="cat-popups" aria-label="Block popups and redirects" aria-describedby="desc-popups" />
+            <span class="toggle-track" aria-hidden="true"></span>
           </label>
-          <div class="category-text">
-            <span class="category-title" id="title-cosmetic">Hide ad elements</span>
-            <span class="category-desc">Hides empty ad spaces and common ad containers.</span>
+          <label class="category-row">
+            <span><strong>Hide ad elements</strong><small id="desc-cosmetic">Hides empty ad spaces and common ad containers.</small></span>
+            <input class="toggle-input visually-hidden" type="checkbox" role="switch" id="cat-cosmetic" aria-label="Hide ad elements" aria-describedby="desc-cosmetic" />
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+        </section>
+
+        <section id="appearance" class="section" aria-labelledby="appearanceTitle">
+          <h2 id="appearanceTitle">Appearance</h2>
+          <div class="appearance-row">
+            <div>
+              <h3 id="themeTitle">Theme</h3>
+              <p class="hint">Applies to settings and the toolbar popup.</p>
+            </div>
+            <fieldset id="themePicker" class="theme-picker" aria-labelledby="themeTitle" disabled>
+              <label><input class="theme-input visually-hidden" type="radio" name="theme" value="light" checked /><span>Light</span></label>
+              <label><input class="theme-input visually-hidden" type="radio" name="theme" value="dark" /><span>Dark</span></label>
+              <label><input class="theme-input visually-hidden" type="radio" name="theme" value="system" /><span>System</span></label>
+            </fieldset>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="card" id="cookieSection" hidden>
-        <h2>Cookies</h2>
-        <p class="hint">Block cookies on all websites in your regular browser profile. Sign-ins and shopping carts may stop working. Existing cookies stay on your device.</p>
-        <button type="button" id="cookieBlock" class="btn">Block all cookies</button>
-        <button type="button" id="cookieRestore" class="btn">Restore browser rules</button>
-        <p role="status" id="cookieStatus"></p>
-      </section>
+        <section id="paused-sites" class="section" aria-labelledby="pausedSitesTitle">
+          <h2 id="pausedSitesTitle">Paused sites</h2>
+          <p class="hint">Sites where protection is paused. You can also pause the current site from the toolbar popup.</p>
+          <div class="add-row">
+            <input type="text" id="whitelistInput" placeholder="example.com" aria-label="Site domain" autocomplete="off" spellcheck="false" />
+            <button id="addWhitelistBtn" class="btn" type="button">Add site</button>
+          </div>
+          <ul id="whitelistList" class="whitelist-list"></ul>
+          <p id="whitelistEmpty" class="hint">No paused sites.</p>
+        </section>
 
-      <section class="card" id="networkPrivacy" hidden>
-        <h2>IP privacy for calls</h2>
-        <p class="hint">Limit the network addresses WebRTC can share during calls. Websites still see your public connection address. Some calls may need a relay.</p>
-        <button class="btn" type="button" id="networkPrivacyButton" disabled>Limit address sharing</button>
-        <p class="hint" role="status" id="networkPrivacyStatus"></p>
-      </section>
+        <section class="section" id="cookieSection" aria-labelledby="cookieTitle" hidden>
+          <h2 id="cookieTitle">Cookies</h2>
+          <p class="hint">Block cookies on all websites in your regular browser profile. Sign-ins and shopping carts may stop working. Existing cookies stay on your device.</p>
+          <div class="actions">
+            <button type="button" id="cookieBlock" class="btn">Block all cookies</button>
+            <button type="button" id="cookieRestore" class="btn">Restore browser rules</button>
+          </div>
+          <p class="hint control-status" role="status" id="cookieStatus"></p>
+        </section>
 
-      <section class="card">
-        <h2>Paused sites</h2>
-        <p class="hint">Sites where protection is paused. You can change the current site from the toolbar popup.</p>
-        <div class="add-row">
-          <input type="text" id="whitelistInput" placeholder="example.com" aria-label="Site domain" autocomplete="off" spellcheck="false" />
-          <button id="addWhitelistBtn" class="btn">Add</button>
-        </div>
-        <ul id="whitelistList" class="whitelist-list"></ul>
-        <p id="whitelistEmpty" class="hint">Protection is enabled for all sites unless paused above.</p>
-      </section>
+        <section class="section" id="networkPrivacy" aria-labelledby="networkPrivacyTitle" hidden>
+          <h2 id="networkPrivacyTitle">IP privacy for calls</h2>
+          <p class="hint">Limit the network addresses WebRTC can share during calls. Websites still see your public connection address. Some calls may need a relay.</p>
+          <div class="actions">
+            <button class="btn" type="button" id="networkPrivacyButton" disabled>Limit address sharing</button>
+          </div>
+          <p class="hint control-status" role="status" id="networkPrivacyStatus"></p>
+        </section>
 
-      <section class="card">
-        <h2>About</h2>
-        <p class="hint">Filters are included with this version. Doe Ads keeps your settings on this device.</p>
-        <div class="row">
-          <button id="exportWhitelistBtn" class="btn btn-secondary">Export paused sites</button>
-          <button id="resetBtn" class="btn btn-danger">Reset all settings</button>
-        </div>
-      </section>
+        <section id="about" class="section" aria-labelledby="aboutTitle">
+          <h2 id="aboutTitle">About</h2>
+          <p class="hint">Filters are bundled with Doe Ads. Your settings stay on this device.</p>
+          <div class="actions">
+            <button id="exportWhitelistBtn" class="btn" type="button">Export paused sites</button>
+            <button id="resetBtn" class="btn btn-danger" type="button">Reset all settings</button>
+          </div>
+        </section>
 
-      <footer class="page-footer">
-        <span id="versionLabel"></span>
-      </footer>
+        <footer class="page-footer"><span id="versionLabel"></span></footer>
+      </main>
     </div>
 
     <script src="options.js" type="module"></script>

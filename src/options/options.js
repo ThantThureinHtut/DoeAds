@@ -2,11 +2,13 @@ import { initConnectionControls } from "./connection-controls.mjs";
 import { initNetworkPrivacy } from './network-privacy.js';
 import { getSettings, onSettingsChanged } from '../common/storage.js';
 import { isPlausibleHostname } from '../common/net-utils.js';
+import { DEFAULT_THEME, initTheme, saveTheme } from '../common/theme.js';
 
 const chrome = globalThis.browser || globalThis.chrome;
 
 const powerBtn = document.getElementById('powerBtn');
 const powerBtnText = document.getElementById('powerBtnText');
+const protectionStatus = document.getElementById('protectionStatus');
 const catAds = document.getElementById('cat-ads');
 const catTrackers = document.getElementById('cat-trackers');
 const catPopups = document.getElementById('cat-popups');
@@ -20,6 +22,29 @@ const resetBtn = document.getElementById('resetBtn');
 const versionLabel = document.getElementById('versionLabel');
 
 const actionError = document.getElementById('actionError');
+const themePicker = document.getElementById('themePicker');
+const themeInputs = Array.from(themePicker.querySelectorAll('input'));
+let currentTheme = DEFAULT_THEME;
+let themeSave = Promise.resolve();
+
+function renderTheme(theme) {
+  currentTheme = theme;
+  for (const input of themeInputs) input.checked = input.value === theme;
+}
+
+function changeTheme(theme) {
+  themeSave = themeSave.then(async () => {
+    try {
+      await saveTheme(theme);
+      actionError.hidden = true;
+    } catch (cause) {
+      renderTheme(currentTheme);
+      actionError.textContent = `Could not save the theme. ${cause.message}`;
+      actionError.hidden = false;
+    }
+  });
+  return themeSave;
+}
 
 /**
  * Sends an action to the service worker and surfaces failures.
@@ -47,7 +72,7 @@ const categoryCheckboxes = { ads: catAds, trackers: catTrackers, popups: catPopu
 
 function renderWhitelist(whitelist) {
   whitelistList.textContent = '';
-  whitelistEmpty.style.display = whitelist.length === 0 ? 'block' : 'none';
+  whitelistEmpty.hidden = whitelist.length > 0;
 
   for (const hostname of whitelist) {
     const item = document.createElement('li');
@@ -71,9 +96,12 @@ function renderWhitelist(whitelist) {
 }
 
 function render(settings) {
+  const filtersEnabled = Object.keys(categoryCheckboxes).some((category) => settings.categories[category] !== false);
   powerBtn.classList.toggle('is-paused', settings.paused);
   powerBtn.dataset.paused = String(settings.paused);
   powerBtnText.textContent = settings.paused ? 'Resume on all sites' : 'Pause on all sites';
+  protectionStatus.textContent = settings.paused ? 'Paused' : (filtersEnabled ? 'On' : 'All filters are off');
+  powerBtn.disabled = false;
 
   for (const [category, checkbox] of Object.entries(categoryCheckboxes)) {
     checkbox.checked = settings.categories[category] !== false;
@@ -135,12 +163,14 @@ exportWhitelistBtn.addEventListener('click', async () => {
   URL.revokeObjectURL(url);
 });
 
-resetBtn.addEventListener('click', () => {
-  if (confirm('Reset all Doe Ads settings, including paused sites and strict popup settings?')) {
-    sendAction({ type: 'resetSettings' });
+resetBtn.addEventListener('click', async () => {
+  if (confirm('Reset all Doe Ads settings, including the theme, paused sites, and strict popup settings?')) {
+    if (await sendAction({ type: 'resetSettings' })) await changeTheme(DEFAULT_THEME);
   }
 });
 
+themePicker.addEventListener('change', (event) => changeTheme(event.target.value));
+void initTheme(renderTheme).then(() => { themePicker.disabled = false; });
 init();
 
 initNetworkPrivacy(chrome, document);
