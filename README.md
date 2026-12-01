@@ -5,6 +5,16 @@ matches bundled network rules before downloading blocked resources. Doe Ads uses
 
 ## Install or update
 
+### Download DoeAds 1.0.0
+
+[![Download for Chromium](https://img.shields.io/badge/Download-Chromium-1A73E8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/ThantThureinHtut/DoeAds/releases/download/v1.0.0/doeads-v1.0.0-chromium.zip)
+[![Download for Firefox](https://img.shields.io/badge/Download-Firefox-B94700?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://github.com/ThantThureinHtut/DoeAds/releases/download/v1.0.0/doeads-v1.0.0-firefox.zip)
+[![Download for Safari](https://img.shields.io/badge/Download-Safari-0067A3?style=for-the-badge&logo=safari&logoColor=white)](https://github.com/ThantThureinHtut/DoeAds/releases/download/v1.0.0/doeads-v1.0.0-safari.zip)
+
+[Browse all versions and release notes](https://github.com/ThantThureinHtut/DoeAds/releases)
+
+Extract your ZIP and use the folder containing `manifest.json`. The folder names below are the output folders when you build from source.
+
 | Browser | Folder | Local installation |
 | --- | --- | --- |
 | Dia, Chrome, Edge, Brave, Arc, Opera, Vivaldi | `dist/` | Open `chrome://extensions` (or `edge://extensions` in Edge), use developer mode and choose **Load unpacked**. For an existing installation in this project, click **Reload** on the Doe Ads card. |
