@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Doe Ads Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <img src="../icons/icon48.png" alt="" width="32" height="32" />
+        <h1>Doe Ads Settings</h1>
+      </header>
+
+      <p id="actionError" class="action-error" role="alert" hidden></p>
+
+      <section class="card">
+        <h2>Protection on all sites</h2>
+        <div class="row">
+          <button id="powerBtn" class="power-btn" type="button">
+            <span id="powerBtnText">Blocking Ads</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>What to block</h2>
+        <div class="category-row">
+          <label class="toggle">
+            <input type="checkbox" id="cat-ads" aria-labelledby="title-ads" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+          <div class="category-text">
+            <span class="category-title" id="title-ads">Block ads</span>
+            <span class="category-desc">Ad networks, ad exchanges, and ad iframes</span>
+          </div>
+        </div>
+        <div class="category-row">
+          <label class="toggle">
+            <input type="checkbox" id="cat-trackers" aria-labelledby="title-trackers" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+          <div class="category-text">
+            <span class="category-title" id="title-trackers">Block trackers</span>
+            <span class="category-desc">Analytics/tracking scripts and tracking URL parameters</span>
+          </div>
+        </div>
+        <div class="category-row">
+          <label class="toggle">
+            <input type="checkbox" id="cat-popups" aria-labelledby="title-popups" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+          <div class="category-text">
+            <span class="category-title" id="title-popups">Block popups &amp; redirects</span>
+            <span class="category-desc">Stops unwanted new tabs and known ad redirects. For repeat popups, turn on Strict popup blocking in the toolbar.</span>
+          </div>
+        </div>
+        <div class="category-row">
+          <label class="toggle">
+            <input type="checkbox" id="cat-cosmetic" aria-labelledby="title-cosmetic" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+          <div class="category-text">
+            <span class="category-title" id="title-cosmetic">Hide ad elements</span>
+            <span class="category-desc">Hides empty ad spaces and common ad containers.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="cookieSection" hidden>
+        <h2>Cookies</h2>
+        <p class="hint">Block cookies on all websites in your regular browser profile. Sign-ins and shopping carts may stop working. Existing cookies stay on your device.</p>
+        <button type="button" id="cookieBlock" class="btn">Block all cookies</button>
+        <button type="button" id="cookieRestore" class="btn">Restore browser rules</button>
+        <p role="status" id="cookieStatus"></p>
+      </section>
+
+      <section class="card" id="networkPrivacy" hidden>
+        <h2>IP privacy for calls</h2>
+        <p class="hint">Limit the network addresses WebRTC can share during calls. Websites still see your public connection address. Some calls may need a relay.</p>
+        <button class="btn" type="button" id="networkPrivacyButton" disabled>Limit address sharing</button>
+        <p class="hint" role="status" id="networkPrivacyStatus"></p>
+      </section>
+
+      <section class="card">
+        <h2>Paused sites</h2>
+        <p class="hint">Sites where protection is paused. You can change the current site from the toolbar popup.</p>
+        <div class="add-row">
+          <input type="text" id="whitelistInput" placeholder="example.com" aria-label="Site domain" autocomplete="off" spellcheck="false" />
+          <button id="addWhitelistBtn" class="btn">Add</button>
+        </div>
+        <ul id="whitelistList" class="whitelist-list"></ul>
+        <p id="whitelistEmpty" class="hint">Protection is enabled for all sites unless paused above.</p>
+      </section>
+
+      <section class="card">
+        <h2>About</h2>
+        <p class="hint">Filters are included with this version. Doe Ads keeps your settings on this device.</p>
+        <div class="row">
+          <button id="exportWhitelistBtn" class="btn btn-secondary">Export paused sites</button>
+          <button id="resetBtn" class="btn btn-danger">Reset all settings</button>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span id="versionLabel"></span>
+      </footer>
+    </div>
+
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

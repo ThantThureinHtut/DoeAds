@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "selectors": [
+    {
+      "selector": "ins.adsbygoogle",
+      "category": "ads",
+      "note": "Google AdSense unit"
+    },
+    {
+      "selector": "iframe[id^='google_ads_iframe'], div[id^='google_ads_iframe']",
+      "category": "ads",
+      "note": "Google Publisher Tag ad slot iframe"
+    },
+    {
+      "selector": "div[id^='div-gpt-ad']",
+      "category": "ads",
+      "note": "Google Publisher Tag ad slot container"
+    },
+    {
+      "selector": "iframe[id^='aswift_']",
+      "category": "ads",
+      "note": "Google AdSense iframe"
+    },
+    {
+      "selector": "div[id^='taboola-']",
+      "category": "ads",
+      "note": "Taboola widget"
+    },
+    {
+      "selector": "div[id^='outbrain_widget']",
+      "category": "ads",
+      "note": "Outbrain widget"
+    },
+    {
+      "selector": ".OUTBRAIN",
+      "category": "ads",
+      "note": "Outbrain widget class"
+    },
+    {
+      "selector": "#carbonads",
+      "category": "ads",
+      "note": "Carbon ads"
+    },
+    {
+      "selector": ".adsbygoogle",
+      "category": "ads",
+      "note": "AdSense fallback class"
+    },
+    {
+      "selector": "iframe[src*='doubleclick.net']",
+      "category": "ads",
+      "note": "DoubleClick ad iframe"
+    },
+    {
+      "selector": "iframe[src*='googlesyndication.com']",
+      "category": "ads",
+      "note": "AdSense ad iframe"
+    },
+    {
+      "selector": ".ad-container, .ad-wrapper, .ad-slot, .ad-banner, .ad-unit",
+      "category": "ads",
+      "note": "generic ad container class pattern"
+    },
+    {
+      "selector": "div[class*='sponsored-content'], article[class*='sponsored-content'], section[class*='sponsored-content'], li[class*='sponsored-content'], div[class*='sponsored-post'], article[class*='sponsored-post'], section[class*='sponsored-post'], li[class*='sponsored-post'], div[data-testid*='sponsored'], article[data-testid*='sponsored'], section[data-testid*='sponsored'], li[data-testid*='sponsored']",
+      "category": "ads",
+      "note": "generic sponsored-content pattern"
+    },
+    {
+      "selector": "div[id^='amzn-native-ad'], div[id^='amazon-native']",
+      "category": "ads",
+      "note": "Amazon native ad slot"
+    },
+    {
+      "selector": "div[data-ad-slot], div[data-ad-client]",
+      "category": "ads",
+      "note": "generic data-ad attribute pattern"
+    },
+    {
+      "selector": ".advertisement, .advertisment, div[aria-label='Advertisement'], section[aria-label='Advertisement'], aside[aria-label='Advertisement'], iframe[aria-label='Advertisement']",
+      "category": "ads",
+      "note": "generic advertisement label pattern"
+    },
+    {
+      "selector": ".mgid-widget, div[id^='mgid-']",
+      "category": "ads",
+      "note": "MGID widget"
+    },
+    {
+      "selector": "div[id^='crt-'], iframe[id^='crt-']",
+      "category": "ads",
+      "note": "Criteo widget"
+    },
+    {
+      "selector": ".sharethrough-placement",
+      "category": "ads",
+      "note": "Sharethrough native ad placement"
+    },
+    {
+      "selector": ".adbox.banner_ads, .textads",
+      "category": "ads",
+      "note": "Banner and text ad slots"
+    }
+  ]
+}

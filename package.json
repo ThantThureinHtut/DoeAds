@@ -1,0 +1,15 @@
+{
+  "name": "doe-ads",
+  "private": true,
+  "version": "0.9.0",
+  "description": "Build tooling for the Doe Ads extension. Not published, not shipped in the extension itself.",
+  "scripts": {
+    "build": "node build/build-prod.js",
+    "generate-filter-lists": "node build/generate-filter-lists.js",
+    "validate": "node build/validate-rules.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

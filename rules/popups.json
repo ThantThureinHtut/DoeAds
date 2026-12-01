@@ -1,0 +1,179 @@
+[
+  {
+    "id": 2000,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "popads.net",
+        "popcash.net",
+        "poptm.com",
+        "propellerads.com",
+        "propellerclick.com",
+        "prpps.net"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2001,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "exoclick.com",
+        "syndication.exoclick.com",
+        "mgid.com",
+        "cdn.mgid.com",
+        "adsterra.com",
+        "hilltopads.net",
+        "clickadu.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2002,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "adcash.com",
+        "a-ads.com",
+        "adnium.com",
+        "revenuehits.com",
+        "clickaine.com",
+        "adexchangecleaner.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2003,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "wheelszounds.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2900,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "popads.net",
+        "popcash.net",
+        "poptm.com",
+        "propellerclick.com",
+        "prpps.net",
+        "adsterra.com",
+        "hilltopads.net",
+        "clickadu.com",
+        "revenuehits.com",
+        "adexchangecleaner.com",
+        "wheelszounds.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 2004,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "reviled.thirstacock.com",
+        "onclickads.net",
+        "popunder.net",
+        "popundertotal.com",
+        "highcpmrevenuenetwork.com",
+        "highperformanceformat.com",
+        "effectivegatecpm.com",
+        "profitablecpmrate.com",
+        "profitablegatecpm.com",
+        "monetag.com",
+        "onclckvd.com",
+        "onclickalgo.com",
+        "onclickbright.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "script",
+        "image",
+        "xmlhttprequest",
+        "ping",
+        "media",
+        "websocket",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2005,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||waust.at/s.js|",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 2006,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||waust.at/s.js?",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  }
+]

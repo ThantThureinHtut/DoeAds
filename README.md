@@ -1,58 +1,59 @@
-# DoeAds — Browser Ad Blocker & Privacy Protection
+# DoeAds — Browser Ad Blocker and Privacy Extension
 
-DoeAds is a browser extension project focused on blocking intrusive advertisements, reducing unwanted tracking and keeping everyday browsing clean and responsive.
+DoeAds (Doe Ads) blocks network ads, ad trackers, unwanted pop-ups, and common ad spaces. The browser
+matches bundled network rules before downloading blocked resources. Doe Ads uses no remote filter updates or background page scans.
 
-## About
+## Install or update
 
-DoeAds aims to provide lightweight ad blocking without requiring a VPN, proxy server or terminal-based setup for everyday use.
+| Browser | Folder | Local installation |
+| --- | --- | --- |
+| Dia, Chrome, Edge, Brave, Arc, Opera, Vivaldi | `dist/` | Open `chrome://extensions` (or `edge://extensions` in Edge), use developer mode and choose **Load unpacked**. For an existing installation in this project, click **Reload** on the Doe Ads card. |
+| Firefox 140+ | `dist-firefox/` | Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, then select `manifest.json`. Permanent distribution requires a signed add-on. |
+| Safari | `dist-safari/` | Package the folder using Xcode's Safari Web Extension packager, build and run the generated app, then enable Doe Ads in Safari settings and grant website access. |
 
-## Project goals
+Apple's packaging tool creates a host app for macOS and iOS. Firefox for Android uses Firefox's
+add-on distribution. Mobile browsers without WebExtension installation cannot load these builds.
 
-- Block matching advertising requests before unwanted resources are downloaded.
-- Reduce visual advertising clutter and unwanted pop-ups.
-- Minimize unnecessary CPU, memory and network overhead.
-- Preserve normal website functionality.
-- Give users control over their browsing experience.
+```sh
+npm ci
+npm run build
+npm run validate
+npm test
+```
 
-## Browser support
+Use `npm run build -- chromium`, `firefox`, or `safari` to build one target. The project root
+also works as an unpacked Chromium development build. Reload any pages already open after an
+extension update so they receive the new page guard.
 
-The final compatibility list will be published after the source code and browser-specific packages are uploaded and tested. Compatibility with Chrome, Edge, Brave, Firefox and Safari must be verified individually.
+For Safari, select a current Xcode installation and run the following from the project.
 
-## How it works
+```sh
+xcrun safari-web-extension-packager --app-name "Doe Ads" --bundle-identifier com.doeads.extension dist-safari
+```
 
-The intended filtering architecture combines network-level request filtering with cosmetic filtering where supported by the browser. Network filtering prevents matching resource requests; cosmetic filtering removes or hides unwanted page elements. Browser-specific APIs determine which filtering capabilities are available.
+## Toolbar controls
 
-## Installation
+- The site switch pauses or resumes protection for the site shown at the top. Use **Reload page**
+  when prompted so that the browser applies the new network policy to the document.
+- **Strict popup blocking** stops extra tabs opened by site scripts and cross-site links that
+  open in a new tab. It is on by default for Sagar TV. You can enable it for any other site.
+  Turning it off returns to standard popup blocking, which permits ordinary links and common
+  sign-in flows.
+- **Pause on all sites** controls the entire extension. **Settings** controls individual filters
+  and manages paused sites.
 
-### Chromium-based browsers
+## Coverage
 
-Once a compatible extension package is available:
+Network filters cover known ad, tracker, and popunder hosts plus specific ad endpoints. The
+page guard stops other new-tab ads from scripts, links, and forms, and disables transparent
+click-catching overlays when they intercept a click. Strict mode can also close a new tab
+when it navigates away from its source site. A late redirect can briefly show an empty tab
+before the browser reports its destination.
 
-1. Download and extract the extension package.
-2. Open the browser's extension manager (for Chrome, use `chrome://extensions`).
-3. Enable Developer mode.
-4. Select **Load unpacked**.
-5. Select the folder containing `manifest.json`.
-6. Enable the extension.
+Coverage varies with how a site serves ads. In-stream ads mixed into the same video and ads
+served through a site's normal content URL require site- or player-specific filters. Safari
+uses its supported set of network rules, while Chromium and Firefox also have tracking-query
+cleanup.
 
-Firefox and Safari require compatible browser-specific builds and installation procedures.
-
-## Privacy and performance
-
-DoeAds is intended to reduce unwanted network requests and unnecessary processing. It is not a VPN and does not provide IP masking or anonymity. Privacy behavior, permissions, data handling and performance claims must be verified against the released implementation.
-
-## Testing and limitations
-
-Test normal page loading, blocked network requests, cosmetic filtering, media playback and website compatibility. Some first-party ads, video ads and anti-ad-block systems may not be fully supported. No universal blocking rate or zero-overhead guarantee is claimed.
-
-## Feedback
-
-Report bugs and compatibility problems through [GitHub Issues](https://github.com/ThantThureinHtut/DoeAds/issues). Include browser version, extension version, affected website and reproduction steps, without sharing private browsing data or credentials.
-
-## Project status
-
-The extension source and verified release packages are pending upload. This README describes project goals rather than independently verified implementation features.
-
-## License
-
-A license has not yet been specified.
+See [permissions](docs/PERMISSIONS.md), [implementation notes](docs/SECURITY.md), and
+[rule sources](docs/ATTRIBUTION.md).

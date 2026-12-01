@@ -1,0 +1,398 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "googleadservices.com",
+        "googletagservices.com",
+        "adservice.google.com",
+        "adservice.google.co.uk",
+        "partner.googleadservices.com",
+        "admob.com",
+        "admeld.com",
+        "doubleverify.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "media",
+        "other",
+        "ping"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "fls-na.amazon.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "taboola.com",
+        "trc.taboola.com",
+        "cdn.taboola.com",
+        "trends.revcontent.com",
+        "revcontent.com",
+        "outbrain.com",
+        "widgets.outbrain.com",
+        "zemanta.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "criteo.com",
+        "criteo.net",
+        "media.net",
+        "appnexus.com",
+        "xandr.com",
+        "rubiconproject.com",
+        "openx.net",
+        "pubmatic.com",
+        "indexexchange.com",
+        "casalemedia.com",
+        "sharethrough.com",
+        "teads.tv",
+        "smartadserver.com",
+        "adroll.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "juicyads.com",
+        "trafficjunky.com",
+        "bidvertiser.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "ads.yahoo.com",
+        "ads.linkedin.com",
+        "ads.twitter.com",
+        "ads.pinterest.com",
+        "ads.tiktok.com",
+        "bat.bing.com",
+        "adsystem.microsoft.com",
+        "ads.microsoft.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||facebook.com/tr^",
+      "resourceTypes": [
+        "image",
+        "xmlhttprequest",
+        "ping"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "adsafeprotected.com",
+        "moatads.com",
+        "serving-sys.com",
+        "flashtalking.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "imrworldwide.com",
+        "inmobi.com",
+        "lijit.com",
+        "sovrn.com",
+        "yieldmo.com",
+        "33across.com",
+        "33across.net",
+        "adkernel.com",
+        "bidswitch.net",
+        "contextweb.com",
+        "yieldlab.net",
+        "spotxchange.com",
+        "spotx.tv",
+        "springserve.com",
+        "stickyadstv.com",
+        "videohub.tv",
+        "innovid.com",
+        "freewheel.tv",
+        "adtelligent.com",
+        "adnami.io",
+        "adpushup.com",
+        "monumetric.com",
+        "buysellads.com",
+        "carbonads.net"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "media",
+        "ping",
+        "websocket",
+        "stylesheet",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "adcolony.com",
+        "applovin.com",
+        "unityads.unity3d.com",
+        "vungle.com",
+        "ironsrc.com",
+        "tapjoyads.com",
+        "chartboost.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "sub_frame",
+        "xmlhttprequest",
+        "media",
+        "ping",
+        "websocket",
+        "stylesheet",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/ads/vast^",
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/vast/ads^",
+      "resourceTypes": [
+        "xmlhttprequest",
+        "media"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "amazon-adsystem.com",
+        "ad-delivery.net",
+        "adnxs.com",
+        "adsrvr.org",
+        "adform.net",
+        "fwmrm.net"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "adfox.yandex.ru",
+        "ads-sg.tiktok.com",
+        "ads.oppomobile.com",
+        "ads.youtube.com",
+        "adsfs.oppomobile.com",
+        "adtago.s3.amazonaws.com",
+        "advice-ads.s3.amazonaws.com",
+        "an.facebook.com",
+        "api-adservices.apple.com",
+        "api.ad.xiaomi.com",
+        "bdapi-ads.realmemobile.com",
+        "bdapi-in-ads.realmemobile.com",
+        "iadsdk.apple.com",
+        "offerwall.yandex.net",
+        "partnerads.ysm.yahoo.com",
+        "samsungads.com",
+        "sdkconfig.ad.intl.xiaomi.com",
+        "sdkconfig.ad.xiaomi.com",
+        "static.ads-twitter.com"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/pagead.js^",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/widget/ads.js^",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "domainType": "thirdParty",
+      "requestDomains": [
+        "ads-api.tiktok.com",
+        "ads-api.twitter.com",
+        "adtech.yahooinc.com",
+        "business-api.tiktok.com",
+        "gemini.yahoo.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest",
+        "image",
+        "ping",
+        "script"
+      ]
+    }
+  }
+]

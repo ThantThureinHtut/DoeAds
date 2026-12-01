@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+/_metadata/
+*.zip
+dist/
+
+dist-firefox/
+dist-safari/

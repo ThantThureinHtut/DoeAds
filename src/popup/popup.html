@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Doe Ads</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <img src="../icons/icon48.png" alt="" width="32" height="32" />
+      <h1>Doe Ads</h1>
+      <button id="options" class="quiet" type="button">Settings</button>
+    </header>
+
+    <main>
+      <section class="site-card" aria-labelledby="site">
+        <div class="site-row">
+          <div class="site-text">
+            <h2 id="site">Current site</h2>
+            <p id="status" class="site-status" role="status">Checking protection…</p>
+          </div>
+          <button id="siteToggle" class="switch" type="button" role="switch"
+            aria-label="Protection on this site" aria-checked="false" disabled></button>
+        </div>
+        <div id="reloadPrompt" class="reload-row" hidden>
+          <span>Reload to apply this change.</span>
+          <button id="reload" class="quiet" type="button">Reload page</button>
+        </div>
+      </section>
+
+      <label class="popup-row" id="strictRow" hidden>
+        <input id="strictToggle" type="checkbox" aria-describedby="strictHint" disabled />
+        <span>
+          <strong>Strict popup blocking</strong>
+          <small id="strictHint">Use when clicks open unwanted tabs.</small>
+        </span>
+      </label>
+
+      <label class="popup-row" id="layoutRow" hidden>
+        <input id="layoutToggle" type="checkbox" aria-describedby="layoutHint" disabled />
+        <span>
+          <strong>Keep original page layout</strong>
+          <small id="layoutHint">Try this if the site detects an ad blocker. Empty ad spaces may appear.</small>
+        </span>
+      </label>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </main>
+
+    <footer class="footer">
+      <span id="count" hidden><strong id="countNumber"></strong> <span id="countLabel"></span></span>
+      <button id="globalToggle" class="quiet" type="button" disabled>Pause on all sites</button>
+    </footer>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
